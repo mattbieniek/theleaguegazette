@@ -8,6 +8,18 @@ export interface ChangelogEntry {
 
 export const adminChangelog: ChangelogEntry[] = [
   {
+    id: "article-author-comment-notifications",
+    date: "2026-11-30",
+    title: "Notified writers when a reader comments on their story",
+    summary:
+      "Admins and Op-Ed writers now receive a private notification when someone comments on a story they wrote.",
+    changes: [
+      "Added comment alerts to the existing Notifications page and linked each alert to the discussion on the story.",
+      "Sent the alert to the story author whether they are an administrator or an Op-Ed contributor.",
+      "Avoided sending authors a notification for comments they leave on their own stories.",
+    ],
+  },
+  {
     id: "archive-historical-imports-and-refresh",
     date: "2026-10-29",
     title: "Filled out and refreshed the Archive desk",

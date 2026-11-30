@@ -5,12 +5,12 @@ import AdminLayout from "../../layouts/AdminLayout.astro";
 <AdminLayout title="Notifications | The League Gazette">
   <main class="admin-shell notifications" hidden id="notifications-page">
     <header class="notifications__header">
-      <div><p class="eyebrow">Editorial activity</p><h1>Notifications</h1><p>Review requests, publishing updates, and contributor feedback in one place.</p></div>
+      <div><p class="eyebrow">Editorial activity</p><h1>Notifications</h1><p>Review requests, publishing updates, contributor feedback, and new comments on your stories.</p></div>
       <button id="mark-all-read" type="button" class="secondary" hidden>Mark all as read</button>
     </header>
     <p id="notifications-message" role="status" aria-live="polite"></p>
     <section id="notifications-list" class="notifications__list"></section>
-    <section id="notifications-empty" class="notifications__empty" hidden><h2>You're all caught up</h2><p>Editorial updates will appear here as stories move through review and publication.</p></section>
+    <section id="notifications-empty" class="notifications__empty" hidden><h2>You're all caught up</h2><p>Editorial updates and new story comments will appear here.</p></section>
   </main>
 
   <script>
@@ -22,7 +22,7 @@ import AdminLayout from "../../layouts/AdminLayout.astro";
     const markAll = document.querySelector<HTMLButtonElement>("#mark-all-read");
     const message = document.querySelector<HTMLElement>("#notifications-message");
     let notifications: Notification[] = [];
-    const labels: Record<string, string> = { review_requested: "Review requested", story_published: "Published", changes_requested: "Changes requested" };
+    const labels: Record<string, string> = { review_requested: "Review requested", story_published: "Published", changes_requested: "Changes requested", article_comment: "New comment" };
     function formatDate(value: string) { return new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" }).format(new Date(value)); }
     async function markRead(notification: Notification) {
       if (notification.read_at) return;
